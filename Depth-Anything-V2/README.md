@@ -1,201 +1,365 @@
+# AISCENE — AI Software Intelligence Observatory
+
 <div align="center">
-<h1>Depth Anything V2</h1>
 
-[**Lihe Yang**](https://liheyoung.github.io/)<sup>1</sup> · [**Bingyi Kang**](https://bingykang.github.io/)<sup>2&dagger;</sup> · [**Zilong Huang**](http://speedinghzl.github.io/)<sup>2</sup>
-<br>
-[**Zhen Zhao**](http://zhaozhen.me/) · [**Xiaogang Xu**](https://xiaogang00.github.io/) · [**Jiashi Feng**](https://sites.google.com/site/jshfeng/)<sup>2</sup> · [**Hengshuang Zhao**](https://hszhao.github.io/)<sup>1*</sup>
+### A Local-First AI-Powered Repository Intelligence System
 
-<sup>1</sup>HKU&emsp;&emsp;&emsp;<sup>2</sup>TikTok
-<br>
-&dagger;project lead&emsp;*corresponding author
+AISCENE transforms GitHub repositories into a living, explorable software ecosystem powered by local AI, semantic analysis, and immersive spatial visualization.
 
-<a href="https://arxiv.org/abs/2406.09414"><img src='https://img.shields.io/badge/arXiv-Depth Anything V2-red' alt='Paper PDF'></a>
-<a href='https://depth-anything-v2.github.io'><img src='https://img.shields.io/badge/Project_Page-Depth Anything V2-green' alt='Project Page'></a>
-<a href='https://huggingface.co/spaces/depth-anything/Depth-Anything-V2'><img src='https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-Demo-blue'></a>
-<a href='https://huggingface.co/datasets/depth-anything/DA-2K'><img src='https://img.shields.io/badge/Benchmark-DA--2K-yellow' alt='Benchmark'></a>
+Instead of browsing repositories as static pages, AISCENE allows developers to navigate software ecosystems as interconnected intelligent entities suspended around a neural intelligence core.
+
+---
+
+**Software Intelligence** • **Semantic Discovery** • **AI Repository Analysis** • **3D Ecosystem Visualization**
+
 </div>
 
-This work presents Depth Anything V2. It significantly outperforms [V1](https://github.com/LiheYoung/Depth-Anything) in fine-grained details and robustness. Compared with SD-based models, it enjoys faster inference speed, fewer parameters, and higher depth accuracy.
+---
 
-![teaser](assets/teaser.png)
+# OVERVIEW
 
+AISCENE is not a GitHub clone.
 
-## News
-- **2025-01-22:** [Video Depth Anything](https://videodepthanything.github.io) has been released. It generates consistent depth maps for super-long videos (e.g., over 5 minutes).
-- **2024-12-22:** [Prompt Depth Anything](https://promptda.github.io/) has been released. It supports 4K resolution metric depth estimation when low-res LiDAR is used to prompt the DA models.
-- **2024-07-06:** Depth Anything V2 is supported in [Transformers](https://github.com/huggingface/transformers/). See the [instructions](https://huggingface.co/docs/transformers/main/en/model_doc/depth_anything_v2) for convenient usage.
-- **2024-06-25:** Depth Anything is integrated into [Apple Core ML Models](https://developer.apple.com/machine-learning/models/). See the instructions ([V1](https://huggingface.co/apple/coreml-depth-anything-small), [V2](https://huggingface.co/apple/coreml-depth-anything-v2-small)) for usage.
-- **2024-06-22:** We release [smaller metric depth models](https://github.com/DepthAnything/Depth-Anything-V2/tree/main/metric_depth#pre-trained-models) based on Depth-Anything-V2-Small and Base.
-- **2024-06-20:** Our repository and project page are flagged by GitHub and removed from the public for 6 days. Sorry for the inconvenience.
-- **2024-06-14:** Paper, project page, code, models, demo, and benchmark are all released.
+It is a software intelligence observatory designed to:
 
+* analyze repositories using local AI models
+* extract architectural understanding
+* generate semantic relationships
+* rank repository quality intelligently
+* visualize ecosystems interactively
+* create a living map of software systems
 
-## Pre-trained Models
+The platform combines:
 
-We provide **four models** of varying scales for robust relative depth estimation:
+* GitHub ingestion
+* AST-based code intelligence
+* local LLM reasoning
+* vector embeddings
+* semantic clustering
+* physically reactive 3D visualization
 
-| Model | Params | Checkpoint |
-|:-|-:|:-:|
-| Depth-Anything-V2-Small | 24.8M | [Download](https://huggingface.co/depth-anything/Depth-Anything-V2-Small/resolve/main/depth_anything_v2_vits.pth?download=true) |
-| Depth-Anything-V2-Base | 97.5M | [Download](https://huggingface.co/depth-anything/Depth-Anything-V2-Base/resolve/main/depth_anything_v2_vitb.pth?download=true) |
-| Depth-Anything-V2-Large | 335.3M | [Download](https://huggingface.co/depth-anything/Depth-Anything-V2-Large/resolve/main/depth_anything_v2_vitl.pth?download=true) |
-| Depth-Anything-V2-Giant | 1.3B | Coming soon |
+AISCENE treats repositories as living software civilizations rather than static code folders.
 
+---
 
-## Usage
+# CORE EXPERIENCE
 
-### Prepraration
+The visualization system revolves around a massive neural intelligence sphere suspended in deep space.
 
-```bash
-git clone https://github.com/DepthAnything/Depth-Anything-V2
-cd Depth-Anything-V2
-pip install -r requirements.txt
-```
+Repositories are distributed across an orbital lattice structure surrounding the core.
 
-Download the checkpoints listed [here](#pre-trained-models) and put them under the `checkpoints` directory.
+Each repository behaves like a living ecosystem entity:
 
-### Use our models
-```python
-import cv2
-import torch
+* glowing
+* pulsing
+* reacting dynamically
+* connected through semantic relationships
+* physically suspended in space
 
-from depth_anything_v2.dpt import DepthAnythingV2
+The observatory responds naturally to interaction:
 
-DEVICE = 'cuda' if torch.cuda.is_available() else 'mps' if torch.backends.mps.is_available() else 'cpu'
+* drag momentum
+* rotational inertia
+* ecosystem focus transitions
+* intelligent hover scanning
+* cinematic repository targeting
 
-model_configs = {
-    'vits': {'encoder': 'vits', 'features': 64, 'out_channels': [48, 96, 192, 384]},
-    'vitb': {'encoder': 'vitb', 'features': 128, 'out_channels': [96, 192, 384, 768]},
-    'vitl': {'encoder': 'vitl', 'features': 256, 'out_channels': [256, 512, 1024, 1024]},
-    'vitg': {'encoder': 'vitg', 'features': 384, 'out_channels': [1536, 1536, 1536, 1536]}
-}
+The goal is to create the feeling of:
 
-encoder = 'vitl' # or 'vits', 'vitb', 'vitg'
+> “Navigating a living intelligence map of global software ecosystems.”
 
-model = DepthAnythingV2(**model_configs[encoder])
-model.load_state_dict(torch.load(f'checkpoints/depth_anything_v2_{encoder}.pth', map_location='cpu'))
-model = model.to(DEVICE).eval()
+---
 
-raw_img = cv2.imread('your/image/path')
-depth = model.infer_image(raw_img) # HxW raw depth map in numpy
-```
+# REPOSITORY INTELLIGENCE SYSTEM
 
-If you do not want to clone this repository, you can also load our models through [Transformers](https://github.com/huggingface/transformers/). Below is a simple code snippet. Please refer to the [official page](https://huggingface.co/docs/transformers/main/en/model_doc/depth_anything_v2) for more details.
+AISCENE continuously analyzes repositories using local AI.
 
-- Note 1: Make sure you can connect to Hugging Face and have installed the latest Transformers.
-- Note 2: Due to the [upsampling difference](https://github.com/huggingface/transformers/pull/31522#issuecomment-2184123463) between OpenCV (we used) and Pillow (HF used), predictions may differ slightly. So you are more recommended to use our models through the way introduced above.
-```python
-from transformers import pipeline
-from PIL import Image
+The intelligence engine extracts:
 
-pipe = pipeline(task="depth-estimation", model="depth-anything/Depth-Anything-V2-Small-hf")
-image = Image.open('your/image/path')
-depth = pipe(image)["depth"]
-```
+* project purpose
+* architecture quality
+* maintainability
+* ecosystem relationships
+* dependency structures
+* innovation estimation
+* production readiness
+* learning value
+* scalability indicators
+* repository health
 
-### Running script on *images*
+All analysis operates locally using:
 
-```bash
-python run.py \
-  --encoder <vits | vitb | vitl | vitg> \
-  --img-path <path> --outdir <outdir> \
-  [--input-size <size>] [--pred-only] [--grayscale]
-```
-Options:
-- `--img-path`: You can either 1) point it to an image directory storing all interested images, 2) point it to a single image, or 3) point it to a text file storing all image paths.
-- `--input-size` (optional): By default, we use input size `518` for model inference. ***You can increase the size for even more fine-grained results.***
-- `--pred-only` (optional): Only save the predicted depth map, without raw image.
-- `--grayscale` (optional): Save the grayscale depth map, without applying color palette.
+* Ollama
+* local embeddings
+* AST parsing
+* semantic indexing
+* vector search
 
-For example:
-```bash
-python run.py --encoder vitl --img-path assets/examples --outdir depth_vis
-```
+No cloud AI dependency required.
 
-### Running script on *videos*
+---
 
-```bash
-python run_video.py \
-  --encoder <vits | vitb | vitl | vitg> \
-  --video-path assets/examples_video --outdir video_depth_vis \
-  [--input-size <size>] [--pred-only] [--grayscale]
-```
+# VISUAL ECOSYSTEM SYSTEM
 
-***Our larger model has better temporal consistency on videos.***
+Repositories are represented as intelligent orbital nodes.
 
-### Gradio demo
+## Node States
 
-To use our gradio demo locally:
+### Dormant Repositories
 
-```bash
-python app.py
-```
+Repositories with:
 
-You can also try our [online demo](https://huggingface.co/spaces/Depth-Anything/Depth-Anything-V2).
+* low activity
+* low innovation
+* poor readiness
+* weak architecture
 
-***Note: Compared to V1, we have made a minor modification to the DINOv2-DPT architecture (originating from this [issue](https://github.com/LiheYoung/Depth-Anything/issues/81)).*** In V1, we *unintentionally* used features from the last four layers of DINOv2 for decoding. In V2, we use [intermediate features](https://github.com/DepthAnything/Depth-Anything-V2/blob/2cbc36a8ce2cec41d38ee51153f112e87c8e42d8/depth_anything_v2/dpt.py#L164-L169) instead. Although this modification did not improve details or accuracy, we decided to follow this common practice.
+Visual behavior:
 
+* dark green glow
+* unstable flicker
+* weak pulse energy
 
-## Fine-tuned to Metric Depth Estimation
+---
 
-Please refer to [metric depth estimation](./metric_depth).
+### Stable Repositories
 
+Repositories with:
 
-## DA-2K Evaluation Benchmark
+* moderate readiness
+* active development
+* maintainable architecture
 
-Please refer to [DA-2K benchmark](./DA-2K.md).
+Visual behavior:
 
+* glowing yellow
+* stable atmospheric pulse
+* soft bloom emission
 
-## Community Support
+---
 
-**We sincerely appreciate all the community support for our Depth Anything series. Thank you a lot!**
+### Elite Repositories
 
-- Apple Core ML:
-    - https://developer.apple.com/machine-learning/models
-    - https://huggingface.co/apple/coreml-depth-anything-v2-small
-    - https://huggingface.co/apple/coreml-depth-anything-small
-- Transformers:
-    - https://huggingface.co/docs/transformers/main/en/model_doc/depth_anything_v2
-    - https://huggingface.co/docs/transformers/main/en/model_doc/depth_anything
-- TensorRT:
-    - https://github.com/spacewalk01/depth-anything-tensorrt
-    - https://github.com/zhujiajian98/Depth-Anythingv2-TensorRT-python
-- ONNX: https://github.com/fabio-sim/Depth-Anything-ONNX
-- ComfyUI: https://github.com/kijai/ComfyUI-DepthAnythingV2
-- Transformers.js (real-time depth in web): https://huggingface.co/spaces/Xenova/webgpu-realtime-depth-estimation
-- Android:
-  - https://github.com/shubham0204/Depth-Anything-Android
-  - https://github.com/FeiGeChuanShu/ncnn-android-depth_anything
+Repositories with:
 
+* strong ecosystem influence
+* advanced architecture
+* high innovation
+* strong maintainability
 
-## Acknowledgement
+Visual behavior:
 
-We are sincerely grateful to the awesome Hugging Face team ([@Pedro Cuenca](https://huggingface.co/pcuenq), [@Niels Rogge](https://huggingface.co/nielsr), [@Merve Noyan](https://huggingface.co/merve), [@Amy Roberts](https://huggingface.co/amyeroberts), et al.) for their huge efforts in supporting our models in Transformers and Apple Core ML.
+* gold-white energy glow
+* energy rings
+* elevated luminosity
+* enhanced visual prominence
 
-We also thank the [DINOv2](https://github.com/facebookresearch/dinov2) team for contributing such impressive models to our community.
+---
 
+# PHYSICAL INTERACTION SYSTEM
 
-## LICENSE
+AISCENE uses physically reactive movement systems.
 
-Depth-Anything-V2-Small model is under the Apache-2.0 license. Depth-Anything-V2-Base/Large/Giant models are under the CC-BY-NC-4.0 license.
+The observatory sphere:
 
+* rotates naturally
+* preserves drag velocity
+* maintains inertia
+* gradually slows with friction
+* behaves like a massive suspended intelligence structure
 
-## Citation
+Fast user drags produce:
 
-If you find this project useful, please consider citing:
+* momentum-based rotational movement
+* ecosystem inertia
+* physically weighted motion
 
-```bibtex
-@article{depth_anything_v2,
-  title={Depth Anything V2},
-  author={Yang, Lihe and Kang, Bingyi and Huang, Zilong and Zhao, Zhen and Xu, Xiaogang and Feng, Jiashi and Zhao, Hengshuang},
-  journal={arXiv:2406.09414},
-  year={2024}
-}
+The system avoids:
 
-@inproceedings{depth_anything_v1,
-  title={Depth Anything: Unleashing the Power of Large-Scale Unlabeled Data}, 
-  author={Yang, Lihe and Kang, Bingyi and Huang, Zilong and Xu, Xiaogang and Feng, Jiashi and Zhao, Hengshuang},
-  booktitle={CVPR},
-  year={2024}
-}
-```
+* robotic movement
+* static graphs
+* artificial transitions
+
+The observatory should feel tactile and alive.
+
+---
+
+# HOVER + FOCUS SYSTEM
+
+Hovering a repository activates:
+
+* holographic repository scanning
+* semantic metadata overlays
+* repository intelligence previews
+* live ecosystem highlighting
+
+Selecting a repository:
+
+* rotates the ecosystem toward the target
+* focuses the repository node
+* dims unrelated systems
+* activates intelligence mode
+* transitions the UI cinematically
+
+The interface behaves like:
+
+> “An AI observatory locking onto a software entity.”
+
+---
+
+# SEMANTIC DISCOVERY
+
+AISCENE supports natural-language repository exploration.
+
+Example searches:
+
+* “offline AI assistants”
+* “experimental rendering engines”
+* “high-quality Electron architectures”
+* “minimal distributed systems”
+* “AI desktop operating systems”
+
+Search is powered by:
+
+* vector embeddings
+* semantic clustering
+* architecture similarity
+* ecosystem relationship mapping
+
+Meaning is prioritized over keywords.
+
+---
+
+# INTELLIGENCE STACK
+
+## Backend
+
+* FastAPI
+* PostgreSQL / SQLite
+* ChromaDB
+* NetworkX
+* Celery
+
+## AI Layer
+
+* Ollama
+* DeepSeek Coder
+* Qwen
+* Mistral
+* Llama 3
+
+## Frontend
+
+* Next.js
+* React
+* TailwindCSS
+* Framer Motion
+* React Three Fiber
+* Drei
+
+---
+
+# CORE SYSTEMS
+
+## Repository Ingestion
+
+* GitHub OAuth
+* repository syncing
+* incremental updates
+* commit tracking
+* README extraction
+
+## AST Intelligence
+
+* architecture analysis
+* dependency mapping
+* modularity estimation
+* maintainability scoring
+* dead code detection
+
+## Semantic Engine
+
+* embeddings
+* similarity clustering
+* ecosystem relationship analysis
+* semantic discovery
+
+## Visualization Engine
+
+* orbital repository sphere
+* neural intelligence core
+* cinematic camera systems
+* inertia-based movement
+* holographic interaction layers
+
+---
+
+# EXPERIENCE GOAL
+
+AISCENE is designed to feel like:
+
+* a software intelligence operating system
+* a futuristic observatory
+* a living map of code ecosystems
+* an AI-assisted repository universe
+
+This is not a dashboard.
+
+This is a software civilization observatory.
+
+---
+
+# DEVELOPMENT PRINCIPLES
+
+AISCENE prioritizes:
+
+* intelligence over decoration
+* semantic understanding over flashy visuals
+* physical interaction realism
+* immersive exploration
+* local-first AI infrastructure
+
+Every system must improve:
+
+* repository understanding
+* ecosystem discovery
+* software intelligence
+* developer insight
+
+Visualization exists to amplify intelligence — not replace it.
+
+---
+
+# FUTURE SYSTEMS
+
+Planned expansions:
+
+* ecosystem evolution timelines
+* repository civilization replay
+* AI-generated architecture diagrams
+* semantic heatmaps
+* contributor intelligence
+* dependency risk forecasting
+* repository decay prediction
+* neural relationship webs
+* ecosystem anomaly detection
+
+---
+
+# FINAL VISION
+
+AISCENE aims to become:
+
+> A living AI-generated observatory for understanding the evolution of software ecosystems in real time.
+
+The system should make repositories feel:
+
+* alive
+* connected
+* evolving
+* discoverable
+* intelligent
+
+Software is no longer viewed as isolated codebases.
+
+It becomes a living universe.
